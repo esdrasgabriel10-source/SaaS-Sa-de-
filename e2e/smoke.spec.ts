@@ -60,7 +60,8 @@ test('check-in completes in a few taps', async ({ page }) => {
 test('nutritionist portal shows the priority queue', async ({ page }) => {
   watchConsole(page)
   await page.goto('/pro/visao-geral')
-  await expect(page.getByText(/Marina/).first()).toBeVisible()
+  await expect(page.getByText('Fila de prioridade')).toBeVisible()
+  await expect(page.getByText('Ana Martins').first()).toBeVisible()
 })
 
 test('physician clinical snapshot renders', async ({ page }) => {

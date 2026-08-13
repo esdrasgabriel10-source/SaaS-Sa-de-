@@ -542,7 +542,7 @@ function buildHistory(scenario: DemoScenario) {
       const lowDay = shape.appetite === 'muito_baixo' || shape.appetite === 'baixo'
       const struggling = isDinner && shape.dinnerStruggle
 
-      let pool = MEAL_ITEM_POOL[slot]
+      const pool = MEAL_ITEM_POOL[slot]
       let choice = pool[Math.floor(rnd() * pool.length)]
       if (slot === 'almoco' && shape.ateOut) {
         choice = RESTAURANT_MEALS[Math.floor(rnd() * RESTAURANT_MEALS.length)]
