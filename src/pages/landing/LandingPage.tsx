@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -14,11 +15,18 @@ import {
 import { brand } from '@/config/brand'
 import { DemoBadge } from '@/components/ui/Display'
 import { Button } from '@/components/ui/Button'
+import { Logo } from '@/components/ui/Logo'
 
 /**
  * Marketing entry — clean health-SaaS aesthetic applied across the product:
  * white surfaces, teal accent, dark slate type, generous whitespace.
  */
+
+/** smooth in-page scroll that never touches the router's location */
+function scrollToSection(e: MouseEvent<HTMLAnchorElement>, id: string) {
+  e.preventDefault()
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 function ProductPreview() {
   // stylized product mock, no external images
@@ -139,17 +147,17 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 border-b border-sage-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-9 rounded-xl" />
+            <Logo className="size-9 rounded-xl" />
             <span className="text-xl font-extrabold tracking-tight text-ink-900">{brand.name}</span>
           </Link>
           <nav className="hidden items-center gap-6 text-sm font-semibold text-ink-500 md:flex" aria-label="Principal">
-            <a href="#como-funciona" className="hover:text-ink-900">
+            <a href="#como-funciona" onClick={(e) => scrollToSection(e, 'como-funciona')} className="hover:text-ink-900">
               Como funciona
             </a>
-            <a href="#recursos" className="hover:text-ink-900">
+            <a href="#recursos" onClick={(e) => scrollToSection(e, 'recursos')} className="hover:text-ink-900">
               Recursos
             </a>
-            <a href="#profissionais" className="hover:text-ink-900">
+            <a href="#profissionais" onClick={(e) => scrollToSection(e, 'profissionais')} className="hover:text-ink-900">
               Para profissionais
             </a>
           </nav>
@@ -366,7 +374,7 @@ export default function LandingPage() {
       <footer className="border-t border-sage-100 bg-white py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-8 rounded-lg" />
+            <Logo className="size-8 rounded-lg" />
             <div>
               <p className="font-extrabold text-ink-900">{brand.name}</p>
               <p className="text-xs text-ink-400">{brand.tagline}</p>

@@ -19,6 +19,7 @@ import type {
   Role,
 } from '@/domain/types'
 import { buildSeedDb, type DemoDb } from '@/data/seed'
+import { demoStorage } from '@/services/repository'
 import { nowISO, nowTime, todayISO } from '@/lib/dates'
 
 /**
@@ -471,7 +472,7 @@ export const useAppStore = create<AppStore>()(
     }),
     {
       name: 'nura-demo-v1',
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => demoStorage),
       version: 1,
     },
   ),

@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn'
 import { brand } from '@/config/brand'
 import { useDb } from '@/state/store'
 import { Avatar, DemoBadge } from '@/components/ui/Display'
+import { Logo } from '@/components/ui/Logo'
 
 const NAV = [
   { to: '/medico/pacientes', label: 'Pacientes', icon: Users },
@@ -20,7 +21,7 @@ export default function MedicoShell() {
       <header className="sticky top-0 z-30 border-b border-sage-200/70 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-6">
           <NavLink to="/medico/pacientes" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-8 rounded-lg" />
+            <Logo className="size-8 rounded-lg" />
             <div>
               <p className="text-base font-extrabold tracking-tight text-ink-900">{brand.name}</p>
               <p className="-mt-0.5 flex items-center gap-1 text-[11px] text-ink-400">

@@ -5,6 +5,7 @@ import { brand } from '@/config/brand'
 import { useDb } from '@/state/store'
 import { getUnreadNotifications } from '@/state/selectors'
 import { Avatar, DemoBadge } from '@/components/ui/Display'
+import { Logo } from '@/components/ui/Logo'
 
 const NAV = [
   { to: '/pro/visao-geral', label: 'Visão geral', icon: LayoutDashboard },
@@ -25,7 +26,7 @@ export default function ProShell() {
       <aside className="hidden md:flex md:w-60 md:shrink-0 md:flex-col md:border-r md:border-sage-200 md:bg-white">
         <div className="sticky top-0 flex h-dvh flex-col p-5">
           <NavLink to="/pro/visao-geral" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-9 rounded-xl" />
+            <Logo className="size-9 rounded-xl" />
             <div>
               <p className="text-lg font-extrabold tracking-tight text-ink-900">{brand.name}</p>
               <p className="-mt-0.5 text-[11px] text-ink-400">Portal do nutricionista</p>
@@ -67,7 +68,7 @@ export default function ProShell() {
         <header className="sticky top-0 z-30 border-b border-sage-200/70 bg-mist/90 backdrop-blur">
           <div className="flex items-center justify-between px-4 py-3 md:px-8">
             <div className="flex items-center gap-2 md:hidden">
-              <img src="/favicon.svg" alt="" className="size-8 rounded-lg" />
+              <Logo className="size-8 rounded-lg" />
               <span className="text-sm font-extrabold text-ink-900">Portal do nutricionista</span>
             </div>
             <nav className="hidden items-center gap-1 md:flex" aria-label="Atalhos">

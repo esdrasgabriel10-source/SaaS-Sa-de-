@@ -8,6 +8,7 @@ import { getUnreadNotifications } from '@/state/selectors'
 import { Avatar, DemoBadge } from '@/components/ui/Display'
 import { Sheet } from '@/components/ui/Sheet'
 import { Button } from '@/components/ui/Button'
+import { Logo } from '@/components/ui/Logo'
 
 const NAV = [
   { to: '/app/hoje', label: 'Hoje', icon: Home },
@@ -72,7 +73,7 @@ export default function AppShell() {
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-sage-200 lg:bg-white">
         <div className="sticky top-0 flex h-dvh flex-col p-5">
           <NavLink to="/app/hoje" className="flex items-center gap-2.5" onClick={() => setRole('patient')}>
-            <img src="/favicon.svg" alt="" className="size-9 rounded-xl" />
+            <Logo className="size-9 rounded-xl" />
             <div>
               <p className="text-lg font-extrabold tracking-tight text-ink-900">{brand.name}</p>
               <p className="text-[11px] text-ink-400 -mt-0.5">Espaço do paciente</p>
@@ -132,7 +133,7 @@ export default function AppShell() {
         <header className="sticky top-0 z-30 border-b border-sage-200/70 bg-mist/90 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <NavLink to="/app/hoje" className="flex items-center gap-2">
-              <img src="/favicon.svg" alt="" className="size-8 rounded-lg" />
+              <Logo className="size-8 rounded-lg" />
               <span className="text-base font-extrabold tracking-tight text-ink-900">{brand.name}</span>
             </NavLink>
             <div className="flex items-center gap-1">
