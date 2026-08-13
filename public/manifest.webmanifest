@@ -1,0 +1,18 @@
+{
+  "name": "NURA — Cuidado nutricional",
+  "short_name": "NURA",
+  "description": "Seu cuidado nutricional durante o tratamento.",
+  "start_url": "/app/hoje",
+  "display": "standalone",
+  "background_color": "#f8fbfa",
+  "theme_color": "#0e9488",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

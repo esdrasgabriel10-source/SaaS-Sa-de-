@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand teal — Nutrium-inspired clean health SaaS accent */
+  --color-brand-50: #f0faf8;
+  --color-brand-100: #d9f3ee;
+  --color-brand-200: #b3e7df;
+  --color-brand-300: #7fd5c9;
+  --color-brand-400: #46bfb0;
+  --color-brand-500: #1caa9a;
+  --color-brand-600: #0e9488;
+  --color-brand-700: #0d7669;
+  --color-brand-800: #0e5e55;
+  --color-brand-900: #104e47;
+  --color-brand-950: #052e2a;
+
+  /* Ink — deep slate-teal typography */
+  --color-ink-900: #10333a;
+  --color-ink-700: #29494f;
+  --color-ink-500: #4d686d;
+  --color-ink-400: #6d8388;
+  --color-ink-300: #9db0b3;
+
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-mist: #f6faf9;
+  --color-sage-50: #f1f7f5;
+  --color-sage-100: #e5f0ed;
+  --color-sage-200: #d3e5e0;
+
+  /* Warm attention accent (restrained) */
+  --color-warm-50: #fdf6ec;
+  --color-warm-100: #faead2;
+  --color-warm-500: #d98a2b;
+  --color-warm-600: #b96f1a;
+  --color-warm-700: #935713;
+
+  /* Serious/critical — used sparingly, never as punishment */
+  --color-serious-50: #fdf1ee;
+  --color-serious-600: #bb4f35;
+  --color-serious-700: #9c3f28;
+
+  --radius-xl2: 1.25rem;
+  --radius-xl3: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgba(16, 51, 58, 0.05), 0 4px 16px rgba(16, 51, 58, 0.06);
+  --shadow-lift: 0 2px 4px rgba(16, 51, 58, 0.06), 0 12px 32px rgba(16, 51, 58, 0.1);
+  --shadow-sheet: 0 -8px 40px rgba(16, 51, 58, 0.16);
+
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.21, 0.9, 0.35, 1) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  --animate-pop: pop 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      opacity: 0.4;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-mist text-ink-900 font-sans antialiased;
+    font-feature-settings:
+      'ss01' on,
+      'cv05' on;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
